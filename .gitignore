@@ -2,3 +2,5 @@
 .venv/
 data/raw
 __pycache__/
+data/processed/*.parquet
+data/*.db
