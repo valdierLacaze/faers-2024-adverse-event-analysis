@@ -62,8 +62,12 @@ def clean_drugs(drugs):
 def clean_reactions(reactions):
     df = reactions.dropna(subset=["reaction"]).copy()
     df["reaction"] = (clean_text(df["reaction"])
-                      .str.replace("^", "'", regex=False)
-                      .str.capitalize())
+                      .str.replace("^", "'", regex=False))
+
+    chave = df["reaction"].str.lower()
+    mais_comum = df.groupby(chave)["reaction"].agg(lambda s: s.mode().iloc[0])
+    df["reaction"] = chave.map(mais_comum)
+
     return df.drop_duplicates()
 
 if __name__ == "__main__":
