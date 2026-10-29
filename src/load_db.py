@@ -11,7 +11,7 @@ def main():
     drugs = pd.read_parquet(DIR / "drugs_clean.parquet")
     reactions = pd.read_parquet(DIR / "reactions_clean.parquet")
 
-    reports["receive_date"] = reports["receive_date"].dt.strftime("Y-%m-%d")
+    reports["receive_date"] = reports["receive_date"].dt.strftime("%Y-%m-%d")
 
     conn = sqlite3.connect(DB_PATH)
 
