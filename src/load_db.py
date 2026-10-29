@@ -19,6 +19,9 @@ def main():
     drugs.to_sql("drugs", conn, if_exists="replace", index=False)
     reactions.to_sql("reactions", conn, if_exists="replace", index=False)
     
+    daily = pd.read_csv(DIR / "daily_counts.csv")
+    daily.to_sql("daily_counts", conn, if_exists="replace", index=False)
+
     conn.execute("CREATE INDEX IF NOT EXISTS idx_reports_id ON reports(report_id)")
     conn.execute("CREATE INDEX IF NOT EXISTS idx_drugs_report ON drugs(report_id)")
     conn.execute("CREATE INDEX IF NOT EXISTS idx_reactions_report ON reactions(report_id)")

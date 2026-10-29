@@ -61,9 +61,10 @@ def clean_drugs(drugs):
 
 def clean_reactions(reactions):
     df = reactions.dropna(subset=["reaction"]).copy()
-    df["reaction"] = clean_text(df["reaction"]).str.capitalize()
+    df["reaction"] = (clean_text(df["reaction"])
+                      .str.replace("^", "'", regex=False)
+                      .str.capitalize())
     return df.drop_duplicates()
-
 
 if __name__ == "__main__":
     reports = pd.read_parquet(DIR / "reports_raw.parquet")
