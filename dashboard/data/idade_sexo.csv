@@ -1,0 +1,11 @@
+﻿age_band,sex,ordem_idade,relatos,pct_grave
+0-1,Feminino,1,306,69.0
+0-1,Masculino,1,401,71.1
+12-17,Feminino,3,1049,54.8
+12-17,Masculino,3,1147,39.4
+18-64,Feminino,4,21440,54.4
+18-64,Masculino,4,13175,64.1
+2-11,Feminino,2,1075,42.5
+2-11,Masculino,2,1225,44.7
+65+,Feminino,5,14009,60.0
+65+,Masculino,5,11548,68.1

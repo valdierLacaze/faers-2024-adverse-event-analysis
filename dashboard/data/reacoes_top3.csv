@@ -1,0 +1,31 @@
+﻿substance,reaction,relatos,posicao
+ACETAMINOPHEN,Toxicity to various agents,285,1
+ACETAMINOPHEN,Drug ineffective,173,2
+ACETAMINOPHEN,Vomiting,146,3
+ADALIMUMAB,Drug ineffective,213,1
+ADALIMUMAB,Off label use,173,2
+ADALIMUMAB,Pain,167,3
+DUPILUMAB,Pruritus,1033,1
+DUPILUMAB,Product use in unapproved indication,570,2
+DUPILUMAB,Dry skin,549,3
+EVOLOCUMAB,Device difficult to use,1151,1
+EVOLOCUMAB,Drug dose omission by device,1125,2
+EVOLOCUMAB,Wrong technique in product usage process,395,3
+LENALIDOMIDE,Off label use,468,1
+LENALIDOMIDE,Diarrhoea,266,2
+LENALIDOMIDE,Fatigue,213,3
+METHOTREXATE,Off label use,262,1
+METHOTREXATE,Drug ineffective,249,2
+METHOTREXATE,Rheumatoid arthritis,154,3
+PREDNISONE,Off label use,298,1
+PREDNISONE,Drug ineffective,252,2
+PREDNISONE,Condition aggravated,153,3
+RITUXIMAB,Off label use,423,1
+RITUXIMAB,Drug ineffective,203,2
+RITUXIMAB,Pneumonia,173,3
+TIRZEPATIDE,Incorrect dose administered,884,1
+TIRZEPATIDE,Injection site pain,500,2
+TIRZEPATIDE,Nausea,340,3
+VEDOLIZUMAB,Off label use,468,1
+VEDOLIZUMAB,Colitis ulcerative,302,2
+VEDOLIZUMAB,Crohn's disease,233,3
