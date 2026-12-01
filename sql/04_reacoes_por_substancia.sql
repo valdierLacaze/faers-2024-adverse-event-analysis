@@ -3,7 +3,7 @@ WITH top_subs AS (
     FROM drugs
     WHERE role = 'Suspeito'
     GROUP BY substance
-    ORDER BY COUNT(DISTINCT report_id) DESC
+    ORDER BY COUNT(DISTINCT report_id) DESC, substance
     LIMIT 10
 ),
 contagem AS (
@@ -19,7 +19,7 @@ ranking AS (
     SELECT substance, reaction, relatos,
            ROW_NUMBER() OVER (
                PARTITION BY substance
-               ORDER BY relatos DESC
+               ORDER BY relatos DESC, reaction
            ) AS posicao
     FROM contagem
 )

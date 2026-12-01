@@ -4,3 +4,5 @@ data/raw
 __pycache__/
 data/processed/*.parquet
 data/*.db
+# Fonte gerada localmente para atualização do relatório
+dashboard/data/FAERS2024-Fonte.xlsx

@@ -1,6 +1,6 @@
 # FAERS 2024 · Análise de relatos de eventos adversos de medicamentos
 
-Análise de ponta a ponta (API → Python → SQLite → Power BI) de **1,3 milhão de relatos públicos da FDA** recebidos em 2024. O projeto responde a quatro perguntas de negócio sobre gravidade, evolução ao longo do ano, perfil dos pacientes e reações mais frequentes.
+Análise de relatos públicos recebidos pela FDA em 2024, com coleta via API, tratamento em Python, consultas SQLite e visualização no Power BI. O projeto usa **contagens de 1,3 milhão de relatos** para a série mensal e **106 mil registros individuais** para as análises detalhadas. O projeto responde a quatro perguntas de negócio sobre gravidade, evolução ao longo do ano, perfil dos pacientes e reações mais frequentes.
 
 ![Página de indicadores do relatório Power BI](docs/imagens/indicadores-2024.png)
 
@@ -44,7 +44,7 @@ A amostra foi coletada com limite de até 2.000 registros por semana, sem sortei
 
 ![Gráfico de barras de relatos graves por classe farmacológica](docs/imagens/classes-farmacologicas.png)
 
-- **Observei.** Na visão por substância, dupilumabe, tirzepatida e evolocumabe lideraram em volume e ficaram fora do Top 15 por número de graves, o que limita a proporção de graves delas a, no máximo, cerca de 14%, 25% e 37% (média da amostra: 55,5%). Entre as 15 substâncias com mais relatos graves (mínimo de 200 relatos), 14 têm de 78% a 99% de relatos graves, como carboplatina (99,0%) e ciclofosfamida (97,8%). A lenalidomida é a exceção (56,7%). Entre as classes informadas, lideraram corticosteroides (3.470 relatos graves), bloqueadores de TNF (2.663) e anticorpos citolíticos dirigidos a CD20 (2.372).
+- **Observei.** Na visão por substância, dupilumabe, tirzepatida e evolocumabe lideraram em volume e ficaram fora do Top 15 por número de graves. Na mesma ordem, tiveram 847 de 6.430 relatos graves (13,2%), 163 de 3.531 (4,6%) e 214 de 2.401 (8,9%). Na amostra como um todo, 55,5% dos relatos foram graves. Entre as 15 substâncias com mais relatos graves (mínimo de 200 relatos), 14 têm de 78% a 99% de relatos graves, como carboplatina (99,0%) e ciclofosfamida (97,8%). A lenalidomida é a exceção (56,7%). Entre as classes informadas, lideraram corticosteroides (3.470 relatos graves), bloqueadores de TNF (2.663) e anticorpos citolíticos dirigidos a CD20 (2.372).
 - **Sugere.** Volume de relatos e gravidade medem coisas diferentes. Um acompanhamento de segurança deveria mostrar os dois lado a lado, e não só um ranking de volume. Uma explicação possível para o baixo percentual de graves das substâncias mais citadas são relatos de problemas de uso do produto (ver pergunta 4), mas isso não foi testado.
 - **Ressalva.** Dos 105.516 relatos com medicamento suspeito na amostra, 45.274 (42,9%) incluíam pelo menos um suspeito sem classe informada, e um relato pode contar em mais de uma classe. Por isso, a análise por substância é a principal e a por classe é complementar. Sem o número de pessoas expostas a cada medicamento, a proporção de graves entre os relatos não estima risco.
 
@@ -62,7 +62,7 @@ A amostra foi coletada com limite de até 2.000 registros por semana, sem sortei
 
 - **Observei.** Na faixa de 18 a 64 anos, mulheres responderam por 61,9% dos relatos com sexo e faixa etária informados. A proporção de graves foi de 64,1% entre homens e 54,4% entre mulheres. Entre pessoas de 65 anos ou mais, foi de 68,1% e 60,0%. Aos 12 a 17 anos a relação se inverte (meninas 54,8%, meninos 39,4%, com cerca de 1.050 e 1.150 relatos), sem explicação nos dados disponíveis.
 - **Sugere.** A maior proporção de graves entre homens adultos pode refletir gravidade real ou o fato de as mulheres notificarem mais casos leves. Os dados não separam as duas explicações, e esta segunda é uma hipótese não testada.
-- **Ressalva.** Apenas 65.375 relatos (61,7% da amostra) tinham faixa etária e sexo informados. Os grupos com informação ausente podem se sobrepor. Como a amostra tem viés, as comparações entre grupos são mais confiáveis do que os percentuais absolutos. Grupos pequenos, como 0 a 1 ano (306 e 401 relatos), não foram interpretados.
+- **Ressalva.** Apenas 65.375 relatos (61,7% da amostra) tinham faixa etária e sexo informados. Os grupos com informação ausente podem se sobrepor. A seleção da amostra e a ausência de dados podem afetar tanto os percentuais quanto as comparações entre grupos. Grupos pequenos, como 0 a 1 ano (306 e 401 relatos), não foram interpretados.
 
 ### 4. Quais pares de substância e reação aparecem com mais frequência?
 
@@ -90,9 +90,9 @@ Cinco primeiros pares:
 | Idade em unidades diferentes (década, ano, mês, semana, dia, hora) | Convertida para anos. Valores fora de 0 a 120 foram tratados como ausentes. Sem idade, usa-se o grupo etário da FDA. Sem nenhum dos dois, "Desconhecida" |
 | Sexo ausente ou com código 0 | Agrupado como "Desconhecido" e mantido na base |
 | Gravidade ausente (8 relatos) | Removidos |
-| Medicamentos com papéis diferentes (suspeito, concomitante, interação) | Análises de risco usam apenas os suspeitos |
+| Medicamentos com papéis diferentes (suspeito, concomitante, interação) | Os rankings por substância, classe e par usam medicamentos registrados como suspeitos |
 | Mesmo medicamento repetido no mesmo relato | Linhas idênticas consolidadas. As contagens usam `COUNT(DISTINCT report_id)` |
-| Classe farmacológica ausente em boa parte dos suspeitos | Mantida como "Sem classe informada", para o vazio aparecer nos resultados |
+| Classe farmacológica ausente em boa parte dos suspeitos | Mantida como "Sem classe informada" para medir a cobertura e excluída do ranking de classes informadas |
 | Nomes com variações de caixa e espaços | Normalizados. A substância usa o princípio ativo e, na falta dele, o nome genérico e depois o comercial |
 
 Cada decisão partiu de uma medição de nulos, duplicidades e valores estranhos feita antes da limpeza, e os resultados foram conferidos depois (por exemplo, o total de relatos no SQL e no Python e a proporção de graves da amostra contra a base).
@@ -158,6 +158,7 @@ Abra `dashboard/FAERS 2024.pbix` no Power BI Desktop (Windows). O arquivo já co
 ├── docs/imagens/     Capturas do relatório usadas neste README
 ├── notebooks/        01_eda.ipynb: exploração e gráficos
 ├── sql/              Consultas das perguntas de negócio
+├── src/diagnosticos/  Scripts auxiliares para investigar os dados
 ├── src/              Scripts do pipeline (coleta → limpeza → banco → exportação)
 ├── requirements.txt
 └── README.md
@@ -178,9 +179,9 @@ Este é um projeto de portfólio com dados públicos, sem vínculo com a FDA ou 
 
 ## Próximos passos
 
-- **Corrigir o viés da amostra:** coletar graves e não graves em cotas proporcionais à base (cerca de 53% e 47%).
+- **Melhorar a amostragem:** usar seleção aleatória, quando possível, e comparar a cobertura por mês, gravidade, origem e perfil demográfico. Cotas por gravidade alinhariam essa proporção sem corrigir outras fontes de viés.
 - **Classificar as reações** em clínicas, problemas de uso e falta de eficácia, para medir quanto do ranking é dano clínico.
-- **Medidas de desproporcionalidade** usadas em farmacovigilância (PRR e ROR), que comparam a frequência de uma reação entre medicamentos e reduzem o efeito do volume de uso.
+- **Medidas de desproporcionalidade** usadas em farmacovigilância (PRR e ROR), que comparam a proporção de um termo entre conjuntos de notificações e ajudam a priorizar sinais para investigação. Sem dados de exposição, essas medidas não estimam risco.
 - **Investigar as perguntas em aberto:** a inversão por sexo aos 12 a 17 anos e a diferença entre semaglutida (98,1% de graves) e tirzepatida, que são da mesma classe.
 - **Mais anos de dados**, para avaliar sazonalidade.
 - **Automatizar o pipeline** em um único comando e adicionar testes de qualidade dos dados.
