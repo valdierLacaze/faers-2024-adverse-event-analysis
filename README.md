@@ -99,6 +99,8 @@ Cada decisão partiu de uma medição de nulos, duplicidades e valores estranhos
 
 ## Relatório Power BI
 
+[Versão em PDF do relatório](dashboard/FAERS-2024.pdf) · Sete capturas estáticas dos painéis.
+
 O [relatório Power BI](dashboard/FAERS%202024.pbix) tem sete páginas. Além dos visuais acima, veja as capturas de [indicadores de 2024](docs/imagens/indicadores-2024.png), [substâncias](docs/imagens/substancias.png) e [tabela geral com filtro por medicamento](docs/imagens/medicamento-reacao.png). A tabela geral pode ser filtrada por substância, e o Top 15 geral fica em página própria.
 
 O percentual anual de graves divide as somas dos dois campos. As colunas `pct_grave` dos CSVs usam a escala de 0 a 100. A medida abaixo devolve uma razão que deve ser formatada como porcentagem:
